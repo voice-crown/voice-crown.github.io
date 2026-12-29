@@ -169,3 +169,9 @@ html{overflow:hidden;overscroll-behavior:none}
 body.noworld #end :is(#goRooms,#invEnd){display:none!important}
 #home.all :is(#fxMore,#fxBack),body:not(.entry) #home.all .fxplay{display:none}
 @media(min-width:640px){#home .modes:has(.mcard.off){grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- 首頁最下面：合作聯絡（兩層都看得到） ---------- */
+.biz{margin-top:auto;width:100%;text-align:center;color:var(--dim);font:600 clamp(10.5px,3vw,13px)/1.45 Inter,sans-serif}.biz span{display:inline-block}.biz a{color:#ffd60a;user-select:text;-webkit-user-select:text}
+#home.l2 .foot{margin-top:0}
+#home:not(.l2)>.logo{margin-top:auto}
+@media(orientation:landscape) and (max-height:480px){#home:not(.l2)>.logo{margin-top:0}#home:not(.l2)>.biz{grid-column:1/-1;margin-top:8px;font-size:11.5px}}
