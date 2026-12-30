@@ -808,7 +808,7 @@ const SRC=srcOf(location.search,document.referrer||'');
 async function dau(){if(S.get('nt',0))return;const day=twDay();if(S.get('dauday','')===day)return;const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','dau-'+day),{n:f.fs.increment(1)},{merge:true});S.set('dauday',day)}catch(e){console.warn(e)}}
 /* v25：進站漏斗，每台每天每一步算 1 次，只有數字：fun-tap 按開始、fun-mic 麥克風收得到、fun-kb 改用鍵盤、fun-lv 從關卡連結進站 */
 async function fun(k){if(S.get('nt',0)||/[?&]nt=1(?:&|$)/.test(location.search))return;const day=twDay(),key='fun_'+k;if(S.get(key,'')===day)return;S.set(key,day);const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','fun'+k+'-'+day),{n:f.fs.increment(1)},{merge:true})}catch(e){S.set(key,'');console.warn(e)}}
-async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();
+async function countVisit(){if(/[?&]nt=1/.test(location.search)||navigator.webdriver||/Claude\/|Headless/.test(navigator.userAgent)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();
   const todo=[['vday',day]].concat(SRC.map(x=>['vday_'+x,x+'-'+day])).filter(x=>S.get(x[0],'')!==day);if(!todo.length)return;
   const f=await loadFB();if(!f)return;for(const [k,id] of todo){try{await f.fs.setDoc(f.fs.doc(f.db,'visits',id),{n:f.fs.increment(1)},{merge:true});S.set(k,day)}catch(e){console.warn(e)}}}
 async function smashRank(f,v){if(v==null)return;try{const n=await f.fs.getCountFromServer(f.fs.query(f.fs.collection(f.db,'players'),f.fs.where('best.smash','>',v)));setRank(t('rankW',{n:n.data().count+1}))}catch(e){console.warn(e)}}
@@ -976,6 +976,6 @@ refreshHome();
 liveLink();
 setTimeout(()=>{countVisit();if(S.get('everIn',0))loadFB()},1200);
 </script>
-<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q)||navigator.webdriver||/Claude\/|Headless/.test(navigator.userAgent))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
